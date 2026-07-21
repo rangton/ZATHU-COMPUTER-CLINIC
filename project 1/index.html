@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        :root {
+            color-scheme: dark;
+            color: #eef2ff;
+            font-family: "Inter", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            background-color: #07111f;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background-image: linear-gradient(180deg, rgba(10, 22, 45, 0.60), rgba(2, 4, 11, 0.68)), url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1400&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #eef2ff;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at top, rgba(0, 175, 255, 0.12), transparent 42%), radial-gradient(circle at bottom right, rgba(112, 96, 255, 0.12), transparent 35%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .page-wrapper {
+            position: relative;
+            z-index: 1;
+            max-width: 980px;
+            margin: 40px auto 60px;
+            padding: 32px 32px 40px;
+            background: rgba(8, 18, 36, 0.86);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 28px;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(14px);
+        }
+
+        h1 {
+            font-family: "Poppins", sans-serif;
+            font-size: clamp(2.6rem, 5vw, 4rem);
+            line-height: 1.02;
+            text-align: center;
+            letter-spacing: 0.02em;
+            margin: 0 0 18px;
+            color: #7be0ff;
+            text-shadow: 0 12px 30px rgba(35, 123, 204, 0.15);
+        }
+
+        .hero-copy {
+            max-width: 760px;
+            margin: 0 auto 32px;
+            text-align: center;
+        }
+
+        .welcome-message {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #d1f2ff;
+            margin: 0 auto 8px;
+            max-width: 760px;
+            text-align: center;
+            letter-spacing: 0.01em;
+        }
+
+        .welcome-time {
+            display: block;
+            margin-top: 4px;
+            font-size: 0.98rem;
+            color: #91c9ff;
+            opacity: 0.85;
+        }
+
+        .hero-copy p,
+        .hero-copy i {
+            margin: 0 auto 18px;
+            max-width: 760px;
+            color: #dfe6ff;
+        }
+
+        .hero-copy p {
+            font-size: 1.05rem;
+            font-weight: 500;
+            letter-spacing: 0.01em;
+        }
+
+        .hero-copy i {
+            display: block;
+            font-size: 0.98rem;
+            opacity: 0.82;
+            font-style: normal;
+            font-weight: 500;
+        }
+
+        .hero-image {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            margin: 0 auto 18px;
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            padding: 14px 28px;
+            border-radius: 999px;
+            border: none;
+            background: linear-gradient(135deg, #24d1ff 0%, #5b64ff 100%);
+            color: #06162f;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: transform .25s ease, box-shadow .25s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 18px 45px rgba(36, 209, 255, 0.22);
+        }
+
+        .section-title {
+            font-family: "Poppins", sans-serif;
+            text-align: center;
+            margin: 48px 0 22px;
+            font-size: 2rem;
+            color: #f9fbff;
+            letter-spacing: 0.01em;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            margin: -8px auto 16px;
+            color: #b9c8ff;
+            max-width: 760px;
+            font-size: 1rem;
+        }
+
+        .service-grid {
+            display: block;
+            counter-reset: service-counter;
+            margin: 0 auto 28px;
+            max-width: 820px;
+            padding: 0;
+            list-style: none;
+        }
+
+        .service-item {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+            margin-bottom: 18px;
+            counter-increment: service-counter;
+        }
+
+        .service-button::before {
+            content: counter(service-counter) ". ";
+            font-weight: 800;
+            color: #8be9ff;
+        }
+
+        .service-button {
+            width: 100%;
+            padding: 20px 18px;
+            border: none;
+            background: transparent;
+            color: #f5f8ff;
+            font-size: 1.02rem;
+            font-weight: 700;
+            text-align: left;
+            letter-spacing: 0.01em;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .service-button:hover,
+        .service-button:focus {
+            background: rgba(255, 255, 255, 0.1);
+            outline: none;
+        }
+
+        .service-button::after {
+            content: "▼";
+            position: absolute;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            transition: transform 0.25s ease;
+        }
+
+        .service-item.open .service-button::after {
+            transform: translateY(-50%) rotate(180deg);
+        }
+
+        .service-details {
+            padding: 0 18px 18px;
+            margin: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, opacity 0.35s ease;
+            opacity: 0;
+            color: #dfe6ff;
+            font-weight: 400;
+            line-height: 1.55;
+        }
+
+        .service-item.open .service-details {
+            max-height: 500px;
+            opacity: 1;
+        }
+
+        .service-details ul {
+            margin: 10px 0 0;
+            padding-left: 20px;
+        }
+
+        .service-details li {
+            margin-bottom: 8px;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 22px 24px;
+            margin: 16px auto 0;
+            max-width: 760px;
+            box-shadow: 0 16px 45px rgba(0, 0, 0, 0.18);
+        }
+
+        .info-card p {
+            margin: 0 0 10px;
+            color: #e8eeff;
+        }
+
+        .info-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 720px) {
+            .page-wrapper {
+                margin: 24px 16px 40px;
+                padding: 24px 18px 32px;
+            }
+
+            .hero-copy p,
+            .hero-copy i,
+            .section-subtitle {
+                font-size: 0.98rem;
+            }
+
+            .cta-button {
+                width: 100%;
+            }
+        }
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zathu Computer Clinic</title>
+</head>
+
+<body>
+    <div class="page-wrapper">
+        <h1>Only place where computer problems are solved</h1>
+        <p class="welcome-message" id="welcomeMessage"></p>
+        <p class="welcome-time" id="currentTime"></p>
+        <div class="hero-copy">
+            <img class="hero-image" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80" alt="Technician fixing a computer">
+            <p>We are the best computer clinic in town. Bring your device, relax, and let our experts restore it quickly and safely.</p>
+            <i>Fast repairs, friendly support, and peace of mind for every computer owner.</i>
+        </div>
+        <a class="cta-button" href="mailto:info@zathu.com">Book a free diagnosis</a>
+
+        <h2 class="section-title">Why choose us</h2>
+        <p class="section-subtitle">Trusted technicians, transparent pricing, and a full suite of services to keep your devices running smoothly.</p>
+        <div class="info-card">
+            <p>Our team works with laptops, desktops, gaming rigs, and business computers in Blantyre and beyond.</p>
+            <p>We prioritize fast turnaround, dependable results, and clear communication at every step.</p>
+        </div>
+
+        <h2 class="section-title">Our services</h2>
+        <ul class="service-grid">
+            <li class="service-item">
+                <button class="service-button" type="button">Computer repair</button>
+                <div class="service-details">
+                    <p>We fix hardware and software issues for desktops, laptops, and workstations.</p>
+                    <ul>
+                        <li>Screen replacements and keyboard repair</li>
+                        <li>Battery & power troubleshooting</li>
+                        <li>Motherboard diagnostics and component repair</li>
+                    </ul>
+                </div>
+            </li>
+            <li class="service-item">
+                <button class="service-button" type="button">Software installation</button>
+                <div class="service-details">
+                    <p>Install, configure, and update the apps you need to stay productive.</p>
+                    <ul>
+                        <li>Operating system installation and updates</li>
+                        <li>Office suites, utilities, and antivirus setup</li>
+                        <li>Driver installation and compatibility checks</li>
+                    </ul>
+                </div>
+            </li>
+            <li class="service-item">
+                <button class="service-button" type="button">Virus removal</button>
+                <div class="service-details">
+                    <p>Remove malware, ransomware, and other threats safely from your device.</p>
+                    <ul>
+                        <li>Full system scans and cleanup</li>
+                        <li>Malware removal and quarantine</li>
+                        <li>Security hardening after recovery</li>
+                    </ul>
+                </div>
+            </li>
+            <li class="service-item">
+                <button class="service-button" type="button">Data recovery</button>
+                <div class="service-details">
+                    <p>Recover lost files from damaged or corrupted storage devices.</p>
+                    <ul>
+                        <li>Hard drive and SSD recovery</li>
+                        <li>USB and memory card restoration</li>
+                        <li>Deleted file retrieval and backup creation</li>
+                    </ul>
+                </div>
+            </li>
+            <li class="service-item">
+                <button class="service-button" type="button">Hardware upgrades</button>
+                <div class="service-details">
+                    <p>Boost performance with better memory, storage, and graphics upgrades.</p>
+                    <ul>
+                        <li>RAM and SSD upgrades</li>
+                        <li>Graphics card and CPU improvements</li>
+                        <li>Performance tuning and compatibility advice</li>
+                    </ul>
+                </div>
+            </li>
+            <li class="service-item">
+                <button class="service-button" type="button">Network setup</button>
+                <div class="service-details">
+                    <p>Design and install reliable home and office network systems.</p>
+                    <ul>
+                        <li>Wi-Fi configuration and coverage optimization</li>
+                        <li>Router, switch, and cabling setup</li>
+                        <li>Secure network access and device connectivity</li>
+                    </ul>
+                </div>
+            </li>
+            <li class="service-item">
+                <button class="service-button" type="button">Custom PC builds</button>
+                <div class="service-details">
+                    <p>Create a custom PC tailored for gaming, work, or content creation.</p>
+                    <ul>
+                        <li>Component selection and compatibility checks</li>
+                        <li>Assembly, wiring, and cooling installation</li>
+                        <li>System testing and first-time setup</li>
+                    </ul>
+                </div>
+            </li>
+            <li class="service-item">
+                <button class="service-button" type="button">Web development</button>
+                <div class="service-details">
+                    <p>Build modern websites and web apps for small businesses and portfolios.</p>
+                    <ul>
+                        <li>Responsive design and content updates</li>
+                        <li>Basic site maintenance and hosting support</li>
+                        <li>Landing pages, online forms, and contact pages</li>
+                    </ul>
+                </div>
+            </li>
+            <li class="service-item">
+                <button class="service-button" type="button">CCTV installation</button>
+                <div class="service-details">
+                    <p>Secure your property with professional CCTV and surveillance setup.</p>
+                    <ul>
+                        <li>Camera placement and wiring</li>
+                        <li>System configuration and remote viewing</li>
+                        <li>Maintenance and troubleshooting support</li>
+                    </ul>
+                </div>
+            </li>
+        </ul>
+
+        <h2 class="section-title">Opening hours</h2>
+        <div class="info-card">
+            <p>Monday - Friday: 7:00 AM - 4:00 PM</p>
+            <p>Saturday: Closed</p>
+            <p>Sunday: Closed</p>
+        </div>
+
+        <h2 class="section-title">Contact us</h2>
+        <div class="info-card">
+            <p>Phone: (265) 880858226</p>
+            <p>Email: info@zathu.com</p>
+            <p>Address: Along Chilambuya Highway, opposite ICAM House, Blantyre</p>
+        </div>
+    </div>
+    <script>
+        const welcomeMessage = document.getElementById('welcomeMessage');
+        const currentTime = document.getElementById('currentTime');
+
+        function getGreeting(hour) {
+            if (hour >= 5 && hour < 12) return 'Good morning';
+            if (hour >= 12 && hour < 17) return 'Good afternoon';
+            if (hour >= 17 && hour < 21) return 'Good evening';
+            return 'Good night';
+        }
+
+        function formatClock(date) {
+            return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        }
+
+        function updateWelcome() {
+            const now = new Date();
+            const greeting = getGreeting(now.getHours());
+            if (welcomeMessage) {
+                welcomeMessage.textContent = `${greeting}! Welcome to Zathu Computer Clinic.`;
+            }
+            if (currentTime) {
+                currentTime.textContent = `Current time: ${formatClock(now)}`;
+            }
+        }
+
+        updateWelcome();
+        setInterval(updateWelcome, 1000);
+
+        document.querySelectorAll('.service-button').forEach(button => {
+            button.addEventListener('click', () => {
+                const item = button.closest('.service-item');
+                document.querySelectorAll('.service-item.open').forEach(openItem => {
+                    if (openItem !== item) {
+                        openItem.classList.remove('open');
+                    }
+                });
+                item.classList.toggle('open');
+            });
+        });
+    </script>
+</body>
+
+</html>
